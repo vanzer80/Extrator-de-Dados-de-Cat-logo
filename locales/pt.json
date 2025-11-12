@@ -14,6 +14,9 @@
   "pageSelectionSelectAll": "Selecionar Tudo",
   "pageSelectionDeselectAll": "Desmarcar Tudo",
   "processButton": "Extrair Dados",
+  "cancelButton": "Cancelar",
+  "processing": "Processando",
+  "cancelling": "Cancelando...",
   "exportResultsTitle": "Exportar Todos os Resultados",
   "download": "Baixar",
   "copy": "Copiar",
@@ -59,9 +62,11 @@
   "logProcessingFile": "Processando arquivo: {{fileName}} ({{count}} páginas).",
   "logPagesRendered": "Renderizadas {{count}} páginas de {{fileName}}.",
   "logExtractingData": "Extraindo dados da página {{page}} de {{fileName}}...",
-  "logExtractionSuccess": "Dados extraídos com sucesso da página {{page}} de {{fileName}}.",
+  "logExtractionSuccess": "Extraídos {{count}} produtos com sucesso da página {{page}} de {{fileName}}.",
   "logExtractionError": "Falha ao extrair dados da página {{page}} de {{fileName}}. Erro: {{error}}",
   "errorPageProcessing": "Erro ao processar a página {{page}} de {{fileName}}: {{error}}",
   "logProcessingFinished": "Processamento finalizado.",
+  "logProcessingCancelled": "Operação cancelada pelo usuário.",
+  "logCancelling": "Sinal de cancelamento recebido. Finalizando tarefas atuais...",
   "logProcessingFatalError": "Ocorreu um erro fatal: {{error}}"
 }

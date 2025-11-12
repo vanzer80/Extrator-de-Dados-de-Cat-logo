@@ -11,8 +11,9 @@ import { useTranslation } from '../hooks/useTranslation';
 interface ProcessingViewProps {
   logs: string[];
   extractedData: ProductData[];
-  processingState: 'idle' | 'processing' | 'done' | 'error';
+  processingState: 'idle' | 'processing' | 'done' | 'error' | 'cancelling';
   error: string | null;
+  progress: { processed: number, total: number };
 }
 
 const ProductCard: React.FC<{ product: ProductData }> = ({ product }) => {
@@ -142,8 +143,9 @@ const IdleView = () => {
     );
 };
 
-const LoadingView = () => {
+const LoadingView: React.FC<{progress: { processed: number, total: number }}> = ({ progress }) => {
     const { t } = useTranslation();
+    const percentage = progress.total > 0 ? Math.round((progress.processed / progress.total) * 100) : 0;
     return (
         <div className="text-center text-gray-500 h-full flex flex-col justify-center items-center">
             <svg className="animate-spin h-8 w-8 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -152,9 +154,14 @@ const LoadingView = () => {
             </svg>
             <h3 className="mt-4 text-lg font-semibold text-gray-400">{t('loadingViewTitle')}</h3>
             <p className="mt-1 max-w-sm">{t('loadingViewBody')}</p>
+            <div className="w-full max-w-xs bg-gray-700 rounded-full h-2.5 mt-4">
+                <div className="bg-sky-500 h-2.5 rounded-full transition-all duration-300" style={{width: `${percentage}%`}}></div>
+            </div>
+            <p className="text-sm mt-2 text-gray-400">{percentage}% ({progress.processed} / {progress.total})</p>
         </div>
     );
 };
+
 const EmptyResultsView = () => {
     const { t } = useTranslation();
     return (
@@ -178,15 +185,15 @@ const ErrorView: React.FC<{error: string | null}> = ({ error }) => {
 };
 
 
-const ProcessingView: React.FC<ProcessingViewProps> = ({ logs, extractedData, processingState, error }) => {
+const ProcessingView: React.FC<ProcessingViewProps> = ({ logs, extractedData, processingState, error, progress }) => {
   const { t } = useTranslation();
   
   const renderContent = () => {
     if (processingState === 'error') {
       return <ErrorView error={error} />;
     }
-    if (processingState === 'processing') {
-      return <LoadingView />;
+    if (processingState === 'processing' || processingState === 'cancelling') {
+      return <LoadingView progress={progress} />;
     }
     if (processingState === 'done' && extractedData.length === 0) {
       return <EmptyResultsView />;
@@ -221,8 +228,8 @@ const ProcessingView: React.FC<ProcessingViewProps> = ({ logs, extractedData, pr
           {logs.map((log, index) => (
             <p key={index} className="animate-fade-in">{log}</p>
           ))}
-          {processingState === 'processing' && (
-              <p className="animate-pulse">Processing...</p>
+          {(processingState === 'processing' || processingState === 'cancelling') && (
+              <p className="animate-pulse">{processingState === 'cancelling' ? t('cancelling') : t('processing')}...</p>
           )}
         </div>
       </div>

@@ -1,4 +1,5 @@
 
+
 export interface ImageInfo {
   filename: string;
   page: number;
@@ -19,4 +20,9 @@ export interface ProductData {
     page: number;
   };
   avisos: string[];
+}
+
+export interface PageTask {
+  file: File;
+  pageNumber: number;
 }

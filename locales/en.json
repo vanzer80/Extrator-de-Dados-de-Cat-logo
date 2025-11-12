@@ -14,6 +14,9 @@
   "pageSelectionSelectAll": "Select All",
   "pageSelectionDeselectAll": "Deselect All",
   "processButton": "Extract Data",
+  "cancelButton": "Cancel",
+  "processing": "Processing",
+  "cancelling": "Cancelling...",
   "exportResultsTitle": "Export All Results",
   "download": "Download",
   "copy": "Copy",
@@ -59,9 +62,11 @@
   "logProcessingFile": "Processing file: {{fileName}} ({{count}} pages).",
   "logPagesRendered": "Rendered {{count}} pages from {{fileName}}.",
   "logExtractingData": "Extracting data from page {{page}} of {{fileName}}...",
-  "logExtractionSuccess": "Successfully extracted data from page {{page}} of {{fileName}}.",
+  "logExtractionSuccess": "Successfully extracted {{count}} products from page {{page}} of {{fileName}}.",
   "logExtractionError": "Failed to extract data from page {{page}} of {{fileName}}. Error: {{error}}",
   "errorPageProcessing": "Error processing page {{page}} of {{fileName}}: {{error}}",
   "logProcessingFinished": "Processing finished.",
+  "logProcessingCancelled": "Operation cancelled by user.",
+  "logCancelling": "Cancellation signal received. Finishing current tasks...",
   "logProcessingFatalError": "A fatal error occurred: {{error}}"
 }
