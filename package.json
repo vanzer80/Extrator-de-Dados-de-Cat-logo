@@ -13,7 +13,8 @@
     "@google/genai": "^1.29.0",
     "react": "^19.2.0",
     "pdfjs-dist": "^5.4.394",
-    "openai": "^4.54.0"
+    "openai": "^4.54.0",
+    "react-dropzone": "^14.3.8"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
